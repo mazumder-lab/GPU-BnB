@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "platforms",
+  "title": "CPU/GPU platform comparison",
+  "paper_section": "4.2.2",
+  "paper_labels": [
+    "tab:gpu",
+    "fig:platform"
+  ],
+  "runner": "experiments/common/synthetic.py",
+  "status": "mapped",
+  "base_args": [
+    "--rho",
+    ".2",
+    "--snr",
+    ".1",
+    "--dtype",
+    "64",
+    "--num_thread",
+    "20",
+    "--timelimit",
+    "3600",
+    "--maxnode",
+    "1000000000",
+    "--mipgap",
+    "-1"
+  ],
+  "cases": [
+    {
+      "id": "p10000",
+      "args": [
+        "3000",
+        "10000",
+        "10"
+      ]
+    },
+    {
+      "id": "p30000",
+      "args": [
+        "3000",
+        "30000",
+        "10"
+      ]
+    },
+    {
+      "id": "p100000",
+      "args": [
+        "3000",
+        "100000",
+        "10"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "gpubnb",
+      "args": [
+        "--method",
+        "GPUBnB",
+        "--dev",
+        "cuda"
+      ]
+    },
+    {
+      "id": "cpubnb",
+      "args": [
+        "--method",
+        "GPUBnB",
+        "--dev",
+        "cpu"
+      ]
+    }
+  ],
+  "seeds": [
+    0
+  ]
+}

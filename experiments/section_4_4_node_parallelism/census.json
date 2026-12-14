@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "census",
+  "title": "Census node parallelism and L0BnB",
+  "paper_section": "4.4",
+  "paper_labels": [
+    "fig:census_gap_nodes_relative"
+  ],
+  "runner": "experiments/common/real_data.py",
+  "status": "mapped",
+  "base_args": [
+    "--dtype",
+    "64",
+    "--num_thread",
+    "20",
+    "--timelimit",
+    "14400",
+    "--maxnode",
+    "1000000000",
+    "--mipgap",
+    "-1",
+    "--batch_sizes",
+    "1,5,10,30",
+    "--M",
+    "100",
+    "--use_manual_lambdas",
+    "--lambda0_value",
+    "769.7695456824291",
+    "--lambda2_value",
+    "0.018329807108324356"
+  ],
+  "cases": [
+    {
+      "id": "census",
+      "args": [
+        "census_data",
+        "2",
+        "0"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "gpubnb",
+      "args": [
+        "--method",
+        "ParallelBnB",
+        "--dev",
+        "cuda"
+      ]
+    },
+    {
+      "id": "l0bnb",
+      "args": [
+        "--method",
+        "L0BnB",
+        "--dev",
+        "cpu"
+      ]
+    }
+  ],
+  "seeds": [
+    0
+  ],
+  "dataset": "census_data"
+}

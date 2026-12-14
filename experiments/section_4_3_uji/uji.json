@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "uji",
+  "title": "Sequential UJI comparison",
+  "paper_section": "4.3",
+  "paper_labels": [
+    "sec:exp-real-world",
+    "fig:real"
+  ],
+  "runner": "experiments/common/real_data.py",
+  "status": "incomplete",
+  "base_args": [
+    "--dtype",
+    "64",
+    "--num_thread",
+    "20",
+    "--timelimit",
+    "14400",
+    "--mipgap",
+    ".01"
+  ],
+  "cases": [
+    {
+      "id": "uji",
+      "args": [
+        "UJI",
+        "1",
+        "49"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "gpubnb",
+      "args": [
+        "--method",
+        "GPUBnB",
+        "--dev",
+        "cuda"
+      ]
+    },
+    {
+      "id": "cpubnb",
+      "args": [
+        "--method",
+        "GPUBnB",
+        "--dev",
+        "cpu"
+      ]
+    }
+  ],
+  "seeds": [
+    0
+  ],
+  "dataset": "UJI"
+}

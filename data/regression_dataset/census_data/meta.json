@@ -1,0 +1,18 @@
+{
+  "load_directory": "/workspace",
+  "filename": "regression_dataset/census_data/pdb2019trv3_us.csv",
+  "remove_margin_of_error_variables": true,
+  "impute_X_mean": true,
+  "drop_all_nan_cols": true,
+  "n_rows": 71996,
+  "n_features": 295,
+  "n_all_nan_columns_dropped": 0,
+  "n_total_entries_after_drop": 21238820,
+  "n_nans_imputed": 274102,
+  "pct_entries_imputed": 1.2905707567557896,
+  "n_nans_remaining_after": 0,
+  "n_y_nan_rows": 0,
+  "y_columns": [
+    "Self_Response_Rate_ACS_13_17"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "synthetic",
+  "title": "Synthetic node parallelism",
+  "paper_section": "4.4",
+  "paper_labels": [
+    "sec:node_parallel",
+    "fig:node_parallel_syn",
+    "tab:memory",
+    "tab:overhead"
+  ],
+  "runner": "experiments/section_4_4_node_parallelism/synthetic.py",
+  "status": "mapped",
+  "base_args": [
+    "--n",
+    "3000",
+    "--rho",
+    ".2",
+    "--snr",
+    ".1",
+    "--dtype",
+    "64",
+    "--num_thread",
+    "20",
+    "--timelimit",
+    "3600",
+    "--maxnode",
+    "1000000000",
+    "--mipgap",
+    "-1",
+    "--batch_size_list",
+    "1",
+    "10",
+    "50",
+    "100",
+    "--upper_solver",
+    "Forward_root"
+  ],
+  "cases": [
+    {
+      "id": "p10000",
+      "args": [
+        "10",
+        "--p_list",
+        "10000"
+      ]
+    },
+    {
+      "id": "p30000",
+      "args": [
+        "10",
+        "--p_list",
+        "30000"
+      ]
+    },
+    {
+      "id": "p100000",
+      "args": [
+        "10",
+        "--p_list",
+        "100000"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "gpubnb",
+      "args": [
+        "--method",
+        "ParallelBnB",
+        "--dev",
+        "cuda"
+      ]
+    }
+  ],
+  "seeds": [
+    0
+  ]
+}

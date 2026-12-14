@@ -1,0 +1,8 @@
+outputs/
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+.DS_Store
+single_folder/
+.venv/
